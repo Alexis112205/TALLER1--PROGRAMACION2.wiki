@@ -1,0 +1,219 @@
+QUE ES MARKDOWN?
+
+R//
+Markdown es un lenguaje de marcado ligero que permite dar formato a texto plano usando símbolos sencillos (como #, *, -, etc.), con el objetivo de que sea fácil de leer y escribir en su versión original, pero que al mismo tiempo pueda convertirse a HTML u otros formatos para verse con estilos (negritas, títulos, listas, etc.) en plataformas como GitHub, blogs o documentación.
+
+PREGUNTA1. ¿Qué es un repositorio en Git y cómo se diferencia de un proyecto “normal”?
+
+R//
+Un repositorio en Git es un espacio de almacenamiento que contiene todos los archivos de un proyecto, junto con el historial completo de cambios realizados sobre ellos, así como metadatos que permiten gestionar versiones, ramas y colaboración entre equipos. Funciona como una base de datos distribuida que guarda cada modificación de manera segura y rastreable.
+
+
+ PREGUNTA2. ¿Cuáles son las tres áreas principales de Git (working directory, staging area/index y
+repository) y qué papel cumple cada una?
+
+
+R//
+Git, como sistema de control de versiones distribuido, organiza el flujo de trabajo en tres áreas o estados por los que los archivos van transitando hasta quedar definitivamente registrados en el historial del proyecto. Comprender estas áreas es fundamental para utilizar Git de manera eficiente y evitar errores.
+1. Working Directory (Directorio de trabajo)
+Es la carpeta donde tienes los archivos en tu computadora, tal como los estás editando.
+Papel: Aquí es donde modificas, creas o eliminas archivos. Es el área de trabajo activo, aún no rastreada por Git.
+
+2. Staging Area / Index (Área de preparación o índice)
+Es una zona intermedia donde Git guarda una "foto" de los cambios que planeas incluir en el próximo commit.
+Papel: Funciona como un espacio de ensayo. Aquí seleccionas qué cambios pasarán al historial, permitiendo organizar y revisar las modificaciones antes de guardarlas definitivamente
+
+
+3. Repository (Repositorio / Historial)
+Es la base de datos donde Git almacena permanentemente todos los commits confirmados, con su historial completo, metadatos y estructura de ramas.
+Papel: Aquí queda registrado todo el historial del proyecto. Es la versión "oficial" y persistente a la que se puede acceder en cualquier momento.
+
+PREGUNTA3.3. ¿Cómo representa Git los cambios internamente? (objetos blob, tree, commit y tag).
+
+R//
+
+it representa los cambios mediante un sistema de objetos inmutables almacenados en una base de datos dentro de la carpeta .git/objects, donde cada objeto se identifica por un hash SHA-1 único generado a partir de su contenido; los blobs guardan el contenido de los archivos sin nombre ni permisos, los trees funcionan como directorios que referencian blobs y otros trees junto con sus nombres y permisos, los commits son objetos que apuntan a un tree raíz e incluyen metadatos como autor, fecha, mensaje y referencia al commit padre (o padres en merges), representando instantáneas completas del proyecto, y las tags son apuntadores fijos a commits específicos para marcar versiones importantes (ligeras o anotadas), lo que permite a Git ser eficiente y seguro al almacenar solo los cambios reales sin duplicar información innecesaria, manteniendo un historial completo y trazable.
+
+PREGUNTA.4.  ¿Cómo se crea un commit y qué información almacena un objeto commit?
+
+R//
+
+Un commit se crea ejecutando el comando git commit después de haber añadido los cambios al área de preparación con git add, lo que genera un nuevo objeto que almacena una instantánea completa del proyecto en ese momento, incluyendo un puntero al árbol de directorios (tree) que representa la estructura de archivos, los metadatos del autor y del committer (nombre, correo y fecha), un mensaje descriptivo que explica los cambios realizados, y una referencia al commit padre (o padres en caso de fusiones), lo que permite enlazar el historial de manera secuencial y rastreable, quedando registrado de forma permanente e inmutable en la base de datos de Git.
+
+
+PREGUNTA5. 5. ¿Cuál es la diferencia entre git pull y git fetch?
+
+R//
+
+La diferencia fundamental es que git fetch descarga los cambios del repositorio remoto (nuevos commits, ramas y etiquetas) y los almacena localmente, pero no los integra en tu rama de trabajo, permitiéndote revisarlos antes de fusionarlos; mientras que git pull ejecuta automáticamente un git fetch seguido de un git merge (o git rebase, según configuración), es decir, descarga e integra los cambios de inmediato en tu rama actual, lo cual es más directo pero puede generar conflictos si no se revisan previamente, por lo que fetch es más seguro y pull es más práctico cuando se confía en los cambios entrantes.
+
+
+PREGUNTA6.  ¿Qué es un branch (rama) en Git y cómo Git gestiona los punteros a commits?
+
+R//
+
+Una rama o branch en Git es un apuntador móvil que referencia un commit específico dentro del historial del proyecto, lo que permite desarrollar funcionalidades de forma aislada, experimentar sin afectar la rama principal y facilitar el trabajo colaborativo; Git gestiona estos punteros almacenándolos como archivos dentro de la carpeta .git/refs/heads/, donde cada rama contiene el hash del commit al que apunta, y mantiene un puntero especial llamado HEAD que indica en qué rama te encuentras actualmente y, por tanto, sobre qué commit estás trabajando, de modo que cuando realizas un nuevo commit, Git crea un nuevo objeto commit y actualiza automáticamente el puntero de la rama actual para que apunte a ese nuevo commit, mientras que HEAD sigue apuntando a la misma rama (ahora actualizada), y al crear una nueva rama con git branch esta apunta al commit donde te encuentras, y al cambiar de rama con git checkout o git switch, HEAD se mueve para apuntar a la nueva rama, todo lo cual hace que la creación y gestión de ramas sea extremadamente liviana, rápida y flexible.
+
+PREGUNTA7. ¿Cómo se realiza un merge y qué conflictos pueden surgir? ¿Cómo se resuelven?
+
+R//
+
+Un merge se realiza ejecutando el comando git merge <nombre-de-la-rama> estando posicionado en la rama destino (por ejemplo, main), con lo cual Git intenta integrar automáticamente los cambios de la rama origen en la rama actual, pudiendo darse un merge tipo fast-forward si la rama destino no ha avanzado y simplemente se mueve el puntero, o un merge de tres vías si ambas ramas tienen cambios, donde Git compara el commit base común con las dos ramas y crea un nuevo commit de fusión; los conflictos surgen cuando la misma parte del mismo archivo ha sido modificada de manera diferente en ambas ramas o cuando un archivo se elimina en una rama y se modifica en otra, lo que impide que Git decida automáticamente qué versión conservar, y para resolverlos el desarrollador debe editar manualmente los archivos conflictivos eliminando los marcadores (<<<<<<<, =======, >>>>>>>), decidir qué cambios mantener o combinarlos, luego agregar los archivos resueltos al área de preparación con git add y finalmente completar el merge con git commit, lo que genera un commit de fusión que registra la resolución.
+
+
+PREGUNTA8. ¿Cómo funciona el área de staging (git add) y qué pasa si omito este paso?
+
+R//
+
+El área de staging, también conocida como índice, es una capa intermedia en Git que actúa como un espacio de preparación donde los archivos modificados son almacenados temporalmente mediante el comando git add, permitiendo al usuario seleccionar de manera precisa y organizada qué cambios específicos formarán parte del próximo commit, lo que brinda un control granular sobre el historial del proyecto al poder incluir solo ciertos archivos o incluso fragmentos de ellos; si se omite este paso y se ejecuta directamente git commit -a, Git automáticamente prepara y confirma todos los archivos rastreados que hayan sido modificados, pero excluye los archivos nuevos no rastreados, lo que puede llevar a confirmaciones con cambios no deseados o incompletos si no se revisa cuidadosamente, mientras que si se intenta hacer un commit sin pasar por el área de staging y sin usar -a, Git simplemente mostrará un mensaje indicando que no hay cambios preparados para confirmar, por lo que el área de staging es esencialmente una herramienta de calidad que fomenta buenas prácticas al permitir revisiones y organización antes de registrar cambios definitivos.
+
+
+PREGUNTA9. ¿Qué es el archivo .gitignore y cómo influye en el seguimiento de archivos?
+
+R//
+
+
+El archivo .gitignore es un archivo de texto que contiene una lista de patrones (nombres de archivos, extensiones o rutas) que Git debe ignorar al rastrear cambios en el repositorio, de modo que los archivos y directorios especificados en él no sean incluidos en el área de preparación, no aparezcan en git status y no puedan ser agregados con git add a menos que se fuerce explícitamente (git add -f), lo que resulta especialmente útil para excluir archivos temporales, registros de depuración, dependencias descargadas como node_modules/, configuraciones locales como .env, o archivos compilados que no deben compartirse con el equipo; además, el .gitignore debe ser versionado y compartido para uniformar las reglas de ignorado entre todos los colaboradores, y si un archivo ya está siendo rastreado, agregarlo al .gitignore no lo excluirá automáticamente, sino que será necesario usar git rm --cached <archivo> para eliminarlo del índice sin borrarlo del directorio de trabajo, garantizando así un repositorio limpio y libre de elementos innecesarios que puedan generar conflictos o redundancias.
+
+
+
+PREGUNTA10. ¿Cuál es la diferencia entre un “commit amend” (--amend) y un nuevo commit?
+
+R//
+
+La diferencia fundamental radica en que git commit --amend reemplaza el último commit (el más reciente) por uno nuevo que combina los cambios actuales del área de preparación con el commit anterior, permitiendo corregir el mensaje o añadir archivos olvidados sin crear un commit adicional, lo que reescribe la historia localmente, mientras que un nuevo commit (git commit) añade un commit completamente nuevo al historial, manteniendo intacto el commit anterior y representando un avance adicional; así, --amend es útil para ajustes de último momento antes de compartir cambios, pero debe usarse con precaución en ramas públicas porque modifica el historial, mientras que un nuevo commit preserva la trazabilidad completa y es seguro en cualquier entorno.
+
+PREGUNTA11. ¿Cómo se utiliza git stash y en qué escenarios es útil?
+
+R//
+
+
+El comando git stash guarda temporalmente los cambios no confirmados del directorio de trabajo y del área de preparación en una pila (stash) y limpia el estado del proyecto, dejándolo como en el último commit, lo que permite cambiar de rama o realizar otras tareas sin perder el trabajo en progreso; se utiliza con comandos como git stash para guardar, git stash list para ver los guardados, git stash pop para recuperar y eliminar el último, git stash apply para recuperar sin eliminarlo, y git stash drop para eliminar uno específico, y es especialmente útil en escenarios como cambiar de rama urgentemente sin hacer commit de código incompleto, probar cambios temporales sin comprometer el trabajo actual, sincronizar con el remoto mediante git pull sin perder modificaciones locales, o incluso recuperar trabajo perdido accidentalmente, lo que la convierte en una herramienta ágil y flexible para mantener un flujo de trabajo ordenado y eficIENTE.
+
+
+
+
+PREGUNTA12. ¿Qué mecanismos ofrece Git para deshacer cambios (por ejemplo, git reset, git
+revert, git checkout)?
+
+
+R///
+
+Git ofrece tres mecanismos principales para deshacer cambios, cada uno con diferentes niveles de aplicación y seguridad: git checkout se usa para descartar cambios locales no confirmados en archivos específicos (git checkout -- <archivo>) o para moverse entre commits y ramas, restaurando el estado del directorio de trabajo al de un commit o rama determinada; git reset mueve el puntero de la rama actual a un commit anterior, pudiendo ser --soft (solo mueve el puntero, manteniendo los cambios en el área de preparación y en el directorio de trabajo), --mixed (mueve el puntero y resetea el área de preparación, manteniendo los cambios en el directorio de trabajo, comportamiento por defecto), o --hard (mueve el puntero y resetea tanto el área de preparación como el directorio de trabajo, eliminando todos los cambios posteriores, por lo que es peligroso y debe usarse con precaución); y git revert crea un nuevo commit que aplica los cambios inversos a un commit específico, deshaciendo sus efectos sin alterar el historial existente, lo cual es seguro para repositorios compartidos porque no reescribe la historia, a diferencia de reset que sí la modifica; de este modo, checkout es ideal para cambios locales no confirmados, reset para reescribir la historia localmente (con cuidado) y revert para deshacer cambios de forma segura en ramas públicas sin afectar a otros desarrolladores.
+
+
+PREGUNTA13. ¿Cómo funciona la configuración de remotos (origin, upstream) y qué comandos uso
+para gestión de forks?
+
+
+R///
+La configuración de remotos en Git consiste en alias que apuntan a repositorios alojados en servidores remotos (como GitHub, GitLab o Bitbucket), donde origin es el nombre que Git asigna por defecto al repositorio desde el cual se clonó el proyecto, mientras que upstream es una convención utilizada para referirse al repositorio original del cual se hizo un fork, permitiendo mantener sincronizado el fork con los cambios del proyecto principal; para gestionar remotos se usan comandos como git remote -v para listar los remotos configurados, git remote add <nombre> <url> para agregar un nuevo remoto, git remote remove <nombre> para eliminarlo, y git remote set-url <nombre> <nueva-url> para cambiar su URL; en el caso específico de los forks, el flujo típico implica crear un fork desde GitHub, clonarlo localmente (git clone https://github.com/tu-usuario/repo-forked.git), agregar el upstream con git remote add upstream https://github.com/usuario-original/repo-original.git, mantenerlo actualizado mediante git fetch upstream seguido de git merge upstream/main (o git rebase upstream/main), y finalmente subir los cambios al propio fork con git push origin main, lo que permite trabajar de manera ordenada y enviar pull requests al proyecto original sin conflictos.
+
+
+PREGUNTA14. ¿Cómo puedo inspeccionar el historial de commits (por ejemplo, git log, git
+
+
+R//
+
+Git proporciona múltiples comandos para inspeccionar y visualizar el historial de commits, donde git log muestra el listado completo de commits en orden cronológico inverso con su hash, autor, fecha y mensaje, y admite variantes como --oneline (formato resumido en una línea), --graph (con gráfico de ramas y merges), --author="nombre" (filtra por autor) y --since="2 weeks ago" (filtra por fecha); git diff permite comparar cambios entre el directorio de trabajo y el área de preparación (git diff), entre el área de preparación y el último commit (git diff --staged), o entre dos commits específicos (git diff <commit1> <commit2>); git show <commit> muestra información detallada de un commit en particular, incluyendo los cambios que introdujo; git blame <archivo> revela quién modificó cada línea de un archivo y en qué commit, facilitando el rastreo de responsabilidades; y git reflog registra todas las acciones que movieron HEAD (cambios de rama, resets, etc.), siendo útil para recuperar commits perdidos; además, herramientas visuales como gitk o combinaciones como git log --graph --pretty=oneline --abbrev-commit ofrecen representaciones gráficas más amigables, permitiendo así un análisis exhaustivo y detallado de la evolución del proyecto.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
